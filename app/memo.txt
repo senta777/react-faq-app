@@ -1,0 +1,68 @@
+dockerでreactを動かす
+
+docker/Dockerfile
+FROM node:20-alpine
+
+# 作業ディレクトリ
+WORKDIR /app
+
+# npm install 用に package.json のみ先にコピー
+COPY app/package.json app/package-lock.json* ./
+
+# 依存関係インストール
+RUN npm install
+
+# ソースは volume mount するので COPY しない
+EXPOSE 5173
+
+# Vite dev server 起動
+CMD ["npm", "run", "dev", "--", "--host"]
+
+
+docker-compose.yml
+version: "3.9"
+
+services:
+  react:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: react-faq-app
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./app:/app
+      - /app/node_modules
+    stdin_open: true
+    tty: true
+
+.vscode/extension.json
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "usernamehw.errorlens",
+    "dsznajder.es7-react-js-snippets",
+    "eamodio.gitlens",
+    "ms-azuretools.vscode-docker",
+    "christian-kohler.path-intellisense",
+    "formulahendry.auto-rename-tag"
+  ]
+}
+
+settings.json
+{
+  "editor.formatOnSave": true
+}
+
+
+Docker使う前にpackage.jsonを作成
+cd react-faq-app
+mkdir app
+cd app
+npm create vite@latest .
+
+npm install
+
+cd ..
+docker compose up --build

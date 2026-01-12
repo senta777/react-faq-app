@@ -1,0 +1,49 @@
+# ====================
+# Node / npm / yarn
+# ====================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ====================
+# Build output
+# ====================
+dist/
+build/
+
+# ====================
+# Environment variables
+# ====================
+.env
+.env.*
+!.env.example
+
+# ====================
+# Vite
+# ====================
+.vite/
+
+# ====================
+# TypeScript
+# ====================
+*.tsbuildinfo
+
+# ====================
+# OS / Editor
+# ====================
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/*
+!.vscode/extensions.json
+
+# IntelliJ / WebStorm
+.idea/
+
+# ====================
+# Docker
+# ====================
+docker-data/
